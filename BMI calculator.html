@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator BMI</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: linear-gradient(135deg, #74b9ff, #a29bfe); 
+      margin: 0; 
+      padding: 0; 
+      min-height: 100vh; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+    }
+    .container { 
+      max-width: 500px; 
+      margin: 20px auto; 
+      background: white; 
+      padding: 30px; 
+      border-radius: 20px; 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+      position: relative; 
+      overflow: hidden; 
+    }
+    .container::before { 
+      content: ''; 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      height: 10px; 
+      background: linear-gradient(to right, #00cec9, #0984e3); 
+    }
+    h1 { 
+      text-align: center; 
+      margin-bottom: 20px; 
+      color: #2d3436; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+    }
+    h1::before { 
+      content: '🏋️'; 
+      margin-right: 10px; 
+      font-size: 1.5em; 
+    }
+    .input-group { 
+      position: relative; 
+      margin-bottom: 15px; 
+      display: flex; 
+      align-items: center; 
+    }
+    .input-group input { 
+      width: 100%; 
+      padding: 12px 45px 12px 12px; 
+      border-radius: 10px; 
+      border: 2px solid #ddd; 
+      font-size: 16px; 
+      transition: border-color 0.3s, box-shadow 0.3s; 
+      box-sizing: border-box; 
+    }
+    .input-group input:focus { 
+      border-color: #0984e3; 
+      outline: none; 
+      box-shadow: 0 0 5px rgba(9, 132, 227, 0.5); 
+    }
+    .input-group input.error { 
+      border-color: #e74c3c; 
+      box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); 
+    }
+    .input-group .icon { 
+      position: absolute; 
+      right: 12px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      font-size: 18px; 
+      color: #999; 
+      pointer-events: none; 
+    }
+    .gender { 
+      display: flex; 
+      justify-content: space-around; 
+      margin: 15px 0; 
+      background: #f8f9fa; 
+      padding: 10px; 
+      border-radius: 10px; 
+    }
+    .gender label { 
+      display: flex; 
+      align-items: center; 
+      cursor: pointer; 
+      transition: color 0.3s; 
+    }
+    .gender label:hover { 
+      color: #0984e3; 
+    }
+    .gender input { 
+      margin-right: 8px; 
+    }
+    button { 
+      width: 100%; 
+      padding: 12px; 
+      margin-top: 10px; 
+      border-radius: 10px; 
+      border: none; 
+      cursor: pointer; 
+      font-size: 16px; 
+      transition: all 0.3s; 
+    }
+    button:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    }
+    .hasil { 
+      margin-top: 20px; 
+      padding: 20px; 
+      background: #f8f9fa; 
+      border-radius: 15px; 
+      border: 1px solid #e9ecef; 
+      font-size: 16px; 
+      animation: fadeIn 0.5s; 
+    }
+    @keyframes fadeIn { 
+      from { opacity: 0; transform: translateY(10px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
+    .hasil h2 { 
+      margin-top: 0; 
+      color: #2d3436; 
+      display: flex; 
+      align-items: center; 
+    }
+    .hasil h2::before { 
+      content: '📊'; 
+      margin-right: 10px; 
+    }
+    .hasil p { 
+      margin: 10px 0; 
+      line-height: 1.5; 
+    }
+    .kategori { 
+      font-weight: bold; 
+      font-size: 18px; 
+    }
+    .saran { 
+      background: #e3f2fd; 
+      padding: 15px; 
+      border-radius: 10px; 
+      margin-top: 15px; 
+      border-left: 5px solid #2196f3; 
+    }
+    .chart { 
+      margin-top: 15px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      flex-wrap: wrap; 
+    }
+    .chart svg { 
+      width: 60%; 
+      max-width: 200px; 
+      height: 150px; 
+    }
+    .chart-explanation { 
+      width: 35%; 
+      font-size: 14px; 
+      color: #555; 
+      line-height: 1.4; 
+    }
+    .reset-btn { 
+      background: #dc3545; 
+    }
+    .reset-btn:hover { 
+      background: #c82333; 
+    }
+    .disclaimer { 
+      background: #fff3cd; 
+      border: 1px solid #ffeaa7; 
+      padding: 15px; 
+      border-radius: 10px; 
+      margin-top: 15px; 
+      font-size: 14px; 
+      color: #856404; 
+    }
+    .tips { 
+      margin-top: 20px; 
+      padding: 15px; 
+      background: #e8f5e8; 
+      border-radius: 10px; 
+      border-left: 5px solid #4caf50; 
+      font-size: 14px; 
+      color: #2e7d32; 
+    }
+    .tips h3 { 
+      margin-top: 0; 
+      display: flex; 
+      align-items: center; 
+    }
+    .tips h3::before { 
+      content: '💡'; 
+      margin-right: 10px; 
+    }
+    @media (max-width: 600px) { 
+      .chart { 
+        flex-direction: column; 
+        text-align: center; 
+      } 
+      .chart svg { 
+        width: 100%; 
+      } 
+      .chart-explanation { 
+        width: 100%; 
+        margin-top: 10px; 
+      } 
+      .input-group input { 
+        padding-right: 40px; 
+      } 
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kalkulator BMI</h1>
+
+    <input type="number" id="berat" placeholder="Berat badan (kg)" required />
+    <input type="number" id="tinggi" placeholder="Tinggi badan (cm)" required />
+    <input type="number" id="usia" placeholder="Usia (tahun)" required />
+    <div class="gender">
+      <label><input type="radio" name="gender" value="laki" required /> Laki-laki</label>
+      <label><input type="radio" name="gender" value="perempuan" required /> Perempuan</label>
+    </div>
+    <button onclick="hitungBMI()">Hitung BMI</button>
+    <button class="reset-btn" onclick="resetForm()">Reset</button>
+
+    <div id="output" class="hasil" style="display:none;"></div>
+  </div>
+
+<script>
+function hitungBMI(){
+  const berat = parseFloat(document.getElementById('berat').value);
+  const tinggi = parseFloat(document.getElementById('tinggi').value) / 100;
+  const usia = parseInt(document.getElementById('usia').value);
+  const gender = document.querySelector('input[name="gender"]:checked');
+
+  if(!berat || !tinggi || !usia || !gender){
+    alert("Harap isi semua field: berat, tinggi, usia, dan jenis kelamin!");
+    return;
+  }
+
+  const jenisKelamin = gender.value;
+  const bmi = (berat / (tinggi * tinggi)).toFixed(1);
+  let kategori = "";
+  let deskripsi = "";
+  let saran = "";
+  let risiko = "";
+  let angle = 0; // Sudut untuk gauge (0-180 derajat)
+
+  if(bmi < 18.5) {
+    kategori = "Kurus (Underweight)";
+    deskripsi = "BMI Anda menunjukkan bahwa berat badan Anda di bawah normal. Ini bisa disebabkan oleh kurangnya asupan nutrisi atau kondisi kesehatan tertentu.";
+    saran = "Untuk meningkatkan berat badan, fokuslah pada pola makan seimbang dengan peningkatan kalori dari sumber sehat seperti protein, lemak baik, dan karbohidrat kompleks. Tambahkan olahraga kekuatan seperti angkat beban. Jika Anda merasa lelah atau memiliki masalah kesehatan, konsultasikan dengan dokter.";
+    risiko = "Risiko: Kekurangan nutrisi dapat menyebabkan kelemahan otot, masalah kekebalan tubuh, dan gangguan pertumbuhan.";
+    angle = 30; // Posisi awal
+  } else if(bmi < 25) {
+    kategori = "Normal";
+    deskripsi = "BMI Anda dalam kisaran normal. Ini menunjukkan bahwa berat badan Anda seimbang dengan tinggi badan Anda.";
+    saran = "Pertahankan pola hidup sehat dengan makan makanan bergizi, olahraga teratur (minimal 30 menit sehari), dan hindari kebiasaan buruk seperti merokok atau minum alkohol berlebihan. Lakukan pemeriksaan kesehatan rutin.";
+    risiko = "Risiko: Rendah, tetapi tetap jaga kesehatan untuk mencegah penyakit kronis.";
+    angle = 90; // Tengah
+  } else if(bmi < 30) {
+    kategori = "Gemuk (Overweight)";
+    deskripsi = "BMI Anda menunjukkan bahwa berat badan Anda sedikit di atas normal. Ini bisa meningkatkan risiko beberapa masalah kesehatan.";
+    saran = "Kurangi asupan kalori dengan diet seimbang rendah gula dan lemak jenuh, tingkatkan aktivitas fisik seperti berjalan cepat, berlari, atau bersepeda. Targetkan penurunan berat badan 0.5-1 kg per minggu. Konsultasikan dengan ahli gizi atau dokter untuk rencana yang tepat.";
+    risiko = "Risiko: Meningkatkan kemungkinan hipertensi, diabetes tipe 2, dan penyakit jantung.";
+    angle = 135; // Sedikit ke kanan
+  } else {
+    kategori = "Obesitas";
+    deskripsi = "BMI Anda menunjukkan obesitas, yang berarti berat badan Anda jauh di atas normal dan dapat berdampak serius pada kesehatan.";
+    saran = "Segera konsultasikan dengan dokter atau spesialis gizi untuk penanganan komprehensif, termasuk diet ketat, program olahraga, dan mungkin pengobatan. Hindari diet ekstrem tanpa pengawasan medis. Lakukan pemeriksaan kesehatan menyeluruh.";
+    risiko = "Risiko: Sangat tinggi untuk diabetes, penyakit jantung, stroke, sleep apnea, dan masalah sendi. Obesitas juga dapat mempengaruhi kualitas hidup secara keseluruhan.";
+    angle = 165; // Hampir ujung
+  }
+
+  // Penyesuaian saran berdasarkan jenis kelamin
+  if (jenisKelamin === "perempuan") {
+    saran += " Sebagai wanita, perhatikan juga kesehatan tulang dengan asupan kalsium dan vitamin D, serta risiko osteoporosis saat menopause.";
+    risiko += " Wanita dengan BMI tinggi mungkin memiliki risiko lebih tinggi untuk masalah reproduksi dan kesehatan payudara.";
+  } else if (jenisKelamin === "laki") {
+    saran += " Sebagai pria, fokus pada pencegahan penyakit jantung dengan kontrol kolesterol dan tekanan darah.";
+    risiko += " Pria dengan BMI tinggi mungkin memiliki risiko lebih tinggi untuk masalah prostat dan gangguan ereksi.";
+  }
+
+  // Penyesuaian berdasarkan usia
+  if (usia >= 50) {
+    saran += " Pada usia 50+, risiko penyakit kronis seperti diabetes dan jantung meningkat. Lakukan pemeriksaan rutin seperti tes darah dan EKG.";
+    risiko += " Usia lanjut memperburuk risiko dari BMI tinggi, termasuk demensia dan masalah mobilitas.";
+  } else if (usia < 18) {
+    saran += " Jika Anda di bawah 18 tahun, pastikan pertumbuhan optimal dengan nutrisi seimbang. Konsultasikan dengan dokter anak atau remaja.";
+    risiko += " Pada remaja, BMI rendah atau tinggi bisa mempengaruhi perkembangan fisik dan mental.";
+  }
+
+  const output = document.getElementById('output');
+  output.style.display = "block";
+  output.innerHTML = `
+    <h2>Hasil BMI Anda</h2>
+    <p><strong>BMI:</strong> ${bmi}</p>
+    <p><strong>Kategori:</strong> <span class="kategori">${kategori}</span></p>
+    <div class="chart">
+      <svg viewBox="0 0 200 100">
+        <!-- Lingkaran gauge -->
+        <path d="M 20 80 A 60 60 0 0 1 180 80" stroke="#ddd" stroke-width="10" fill="none"></path>
+        <path d="M 20 80 A 60 60 0 0 1 ${20 + 160 * (angle / 180)} ${80 - 60 * Math.sin((angle * Math.PI) / 180)}" stroke="#007bff" stroke-width="10" fill="none"></path>
+        <!-- Pointer -->
+        <line x1="100" y1="80" x2="${100 + 50 * Math.cos((angle * Math.PI) / 180 - Math.PI / 2)}" y2="${80 + 50 * Math.sin((angle * Math.PI) / 180 - Math.PI / 2)}" stroke="#ff0000" stroke-width="3"></line>
+        <!-- Label -->
+        <text x="50" y="95" font-size="10" fill="#000">Kurus</text>
+        <text x="100" y="50" font-size="10" fill="#000">Normal</text>
+        <text x="150" y="95" font-size="10" fill="#000">Gemuk</text>
+        <text x="170" y="80" font-size="8" fill="#000">Obesitas</text>
+      </svg>
+      <div class="chart-explanation">
+        <strong>Penjelasan Gauge:</strong><br>
+        Gauge ini menunjukkan posisi BMI Anda di skala kesehatan. Jarum merah menunjukkan kategori Anda berdasarkan nilai BMI:<br>
+        - <strong>Kurus:</strong> <18.5<br>
+        - <strong>Normal:</strong> 18.5-24.9<br>
+        - <strong>Gemuk:</strong> 25-29.9<br>
+        - <strong>Obesitas:</strong> ≥30<br>
+        Gunakan sebagai panduan awal untuk kesehatan Anda.
+      </div>
+    </div>
+    <p>${deskripsi}</p>
+    <div class="saran">
+      <strong>Saran Kesehatan:</strong><br>
+      ${saran}
+    </div>
+    <p><strong>Risiko Kesehatan:</strong> ${risiko}</p>
+    <div class="disclaimer">
+      <strong>Peringatan Penting:</strong> Hasil ini bersifat informatif dan bukan diagnosis medis. BMI tidak mempertimbangkan komposisi tubuh, genetik, atau kondisi kesehatan lainnya. Konsultasikan dengan dokter atau ahli kesehatan untuk penilaian yang akurat dan rencana perawatan. Jangan gunakan sebagai pengganti nasihat medis profesional.
+    </div>
+  `;
+}
+
+function resetForm(){
+  document.getElementById('berat').value = '';
+  document.getElementById('tinggi').value = '';
+  document.getElementById('usia').value = '';
+  document.querySelectorAll('input[name="gender"]').forEach(radio => radio.checked = false);
+  document.getElementById('output').style.display = 'none';
+}
+</script>
+</body>
+</html>
